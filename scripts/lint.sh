@@ -32,7 +32,8 @@ yamllint --config-file .github/linters/.yamllint .
 
 echo "Validate Markdown"
 pymarkdown \
-  --config .github/linters/.pymarkdown.json scan \
+  --config .github/linters/.pymarkdown.json \
+  scan \
   --recurse \
   --exclude '**/.venv*/**' \
   .

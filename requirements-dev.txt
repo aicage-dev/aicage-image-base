@@ -3,11 +3,11 @@
 pymarkdownlnt>=0.9.42,<1
 pytest>=9.2.0,<10
 pytest-cov>=7.1.0,<8
-check-jsonschema>=0.39.0,<1
+check-jsonschema>=0.40.0,<1
 yamllint>=1.38.0,<2
 
 # Updates due to reports by 'osv-scanner'
-idna>=3.20,<4
+idna>=3.21,<4
 pygments>=2.21.0,<3
 requests>=2.34.2,<3
 # Transitive security floor for docker -> requests -> certifi; remove if Docker no longer needs it.

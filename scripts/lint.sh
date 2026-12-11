@@ -27,16 +27,21 @@ mapfile -t bash_scripts < <(
   } | sort -u
 )
 
-echo "Validate YAML"
+# yamllint (YAML)
+echo "Validate YAML with yamllint"
 yamllint --config-file .github/linters/.yamllint .
 
-echo "Validate Markdown"
+# pymarkdown (Markdown)
+echo "Validate Markdown with pymarkdown"
 pymarkdown \
-  --config .github/linters/.pymarkdown.json scan \
+  --config .github/linters/.pymarkdown.json \
+  scan \
   --recurse \
   --exclude '**/.venv*/**' \
+  --exclude '**/.git/**' \
   .
 
+# bash -n (shell scripts)
 if [[ ${#bash_scripts[@]} -gt 0 ]]; then
   echo "Validate shell scripts with bash -n"
   for script in "${bash_scripts[@]}"; do
@@ -44,13 +49,15 @@ if [[ ${#bash_scripts[@]} -gt 0 ]]; then
   done
 fi
 
+# run shellcheck (shell scripts)
 if [[ ${#shellcheck_scripts[@]} -gt 0 ]]; then
-  echo "Run shellcheck"
+  echo "Validate shell scripts with shellcheck"
   shellcheck -x "${shellcheck_scripts[@]}"
 fi
 
+# run shellcheck (Bats tests)
 if [[ ${#bats_scripts[@]} -gt 0 ]]; then
-  echo "Run shellcheck on Bats tests"
+  echo "Validate Bats tests with shellcheck"
   shellcheck -x -e SC2154,SC2218 "${bats_scripts[@]}"
 fi
 
@@ -63,9 +70,9 @@ check-jsonschema \
 echo "Validate base.yml files with schema"
 check-jsonschema \
   --schemafile validation/base.schema.json \
-  bases/*/base.y*ml
+  bases/*/base.yml
 
 echo "Validate base-build.yml files with schema"
 check-jsonschema \
   --schemafile validation/base-build.schema.json \
-  bases/*/base-build.y*ml
+  bases/*/base-build.yml
